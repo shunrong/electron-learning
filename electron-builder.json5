@@ -1,0 +1,46 @@
+// @see - https://www.electron.build/configuration/configuration
+{
+  $schema: "https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json",
+  appId: "com.lime.todoapp",
+  asar: true,
+  productName: "待办清单",
+  directories: {
+    output: "release/${version}",
+  },
+  files: ["dist", "dist-electron"],
+  icon: "build/icon.svg",
+  extraResources: [
+    {
+      from: "node_modules/better-sqlite3",
+      to: "node_modules/better-sqlite3",
+      filter: ["**/*"],
+    },
+  ],
+  asarUnpack: ["node_modules/better-sqlite3/**/*"],
+  mac: {
+    target: ["dmg"],
+    artifactName: "${productName}-Mac-${version}-Installer.${ext}",
+    icon: "build/icon.icns",
+  },
+  win: {
+    target: [
+      {
+        target: "nsis",
+        arch: ["x64"],
+      },
+    ],
+    artifactName: "${productName}-Windows-${version}-Setup.${ext}",
+    icon: "build/icon.ico",
+  },
+  nsis: {
+    oneClick: false,
+    perMachine: false,
+    allowToChangeInstallationDirectory: true,
+    deleteAppDataOnUninstall: false,
+  },
+  linux: {
+    target: ["AppImage"],
+    artifactName: "${productName}-Linux-${version}.${ext}",
+    icon: "build/icon.png",
+  },
+}
